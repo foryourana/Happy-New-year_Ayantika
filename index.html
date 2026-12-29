@@ -1,0 +1,933 @@
+# Happy-New-year_Ayantika
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027, Riya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #10061e;
+      --bg-mid: #271248;
+      --bg-glow: #4e247a;
+      --gold: #f0ca75;
+      --gold-deep: #c99748;
+      --cream: #fff6e5;
+      --text-soft: rgba(255, 255, 255, 0.84);
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-dark);
+      color: #fff;
+      font-family: var(--sans);
+    }
+
+    /* Ambient Starry Cosmic Background */
+    .sky-bg {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 55% 68%, rgba(114, 52, 168, 0.42) 0%, rgba(56, 22, 94, 0.35) 35%, rgba(16, 6, 30, 0) 70%),
+        linear-gradient(180deg, #0b0416 0%, #1c0b34 50%, #2a124a 100%);
+      z-index: 0;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Phone-friendly centered stage */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Scenes */
+    .scene {
+      position: absolute;
+      inset: 0;
+      padding: 40px 28px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px) scale(0.98);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .scene.top-align {
+      justify-content: flex-start;
+      padding-top: 68px;
+    }
+
+    .scene.center-text {
+      text-align: center;
+      align-items: center;
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .title {
+      font-size: 2.75rem;
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .title-sm {
+      font-size: 1.65rem;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .gold-italic {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .name-hero {
+      font-size: 4.1rem;
+      line-height: 1.02;
+      margin-top: 4px;
+      margin-bottom: 24px;
+      text-shadow: 0 0 28px rgba(240, 202, 117, 0.35);
+    }
+
+    .body-text {
+      font-size: 1.02rem;
+      line-height: 1.62;
+      color: var(--text-soft);
+      font-weight: 400;
+    }
+
+    .fade-line {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .scene.active .fade-line {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scene.active .d1 { transition-delay: 0.2s; }
+    .scene.active .d2 { transition-delay: 0.55s; }
+    .scene.active .d3 { transition-delay: 0.9s; }
+    .scene.active .d4 { transition-delay: 1.25s; }
+
+    /* Signature */
+    .signature {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.7rem;
+      color: var(--gold);
+      margin-top: 20px;
+      text-align: right;
+    }
+
+    /* Warm Gold Pill Button */
+    .gold-btn {
+      margin-top: 30px;
+      width: 100%;
+      padding: 15px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #2c1708;
+      background: linear-gradient(135deg, #f3d796 0%, #d4a46a 55%, #b8844c 100%);
+      box-shadow: 0 10px 30px rgba(240, 202, 117, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gold-btn:active {
+      transform: scale(0.97);
+    }
+
+    .gold-btn .arrow {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(44, 23, 8, 0.14);
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    /* Tap / Next subtle hint */
+    .nav-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(16, 6, 30, 0.55);
+      backdrop-filter: blur(8px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .nav-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-dot.active {
+      width: 18px;
+      border-radius: 999px;
+      background: var(--gold);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    /* SCENE 2: Sky Lantern */
+    .lantern-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: floatLantern 4s ease-in-out infinite;
+    }
+
+    @keyframes floatLantern {
+      0%, 100% { transform: translateY(10px) rotate(-1.5deg); }
+      50% { transform: translateY(-22px) rotate(1.5deg); }
+    }
+
+    .lantern-glow {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 190, 90, 0.42) 0%, rgba(255, 120, 40, 0) 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    /* SCENE 4: Firework Rockets */
+    .wish-banner {
+      position: absolute;
+      top: 64px;
+      left: 24px;
+      right: 24px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 0 18px rgba(240, 202, 117, 0.6);
+      min-height: 36px;
+      transition: opacity 0.4s ease;
+    }
+
+    .rockets-stage {
+      position: relative;
+      width: 220px;
+      height: 260px;
+      margin-top: 80px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .rocket {
+      position: absolute;
+      bottom: 24px;
+      cursor: pointer;
+      transition: transform 1.2s cubic-bezier(0.32, 0, 0.67, 0), opacity 1.1s ease;
+    }
+
+    .rocket-left {
+      left: 36px;
+      transform: rotate(-10deg);
+    }
+
+    .rocket-right {
+      right: 36px;
+      transform: rotate(12deg);
+    }
+
+    .rocket.launched {
+      transform: translateY(-560px) scale(0.7);
+      opacity: 0;
+    }
+
+    .ribbon-bow {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+    }
+
+    /* SCENE 5: Party Popper & Promise Card */
+    .promise-card {
+      width: 100%;
+      max-width: 310px;
+      background: linear-gradient(155deg, #fffdf7 0%, #f1e0b8 100%);
+      color: #2f1d14;
+      border-radius: 6px;
+      padding: 26px 22px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 30px rgba(240, 202, 117, 0.25);
+      margin: 28px auto 0;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .promise-card:active {
+      transform: scale(0.97);
+    }
+
+    .promise-text {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 10px 0 14px;
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .promise-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .p-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(145, 102, 42, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .p-dot.active {
+      background: #c58b32;
+      transform: scale(1.2);
+    }
+
+    .popper-wrap {
+      margin-top: 26px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .popper-wrap:active {
+      transform: scale(0.92);
+    }
+
+    /* SCENE 6: Champagne Toast */
+    .glasses-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .glass-left {
+      transform-origin: bottom right;
+      animation: clinkLeft 2.4s ease-in-out infinite;
+    }
+
+    .glass-right {
+      transform-origin: bottom left;
+      animation: clinkRight 2.4s ease-in-out infinite;
+    }
+
+    @keyframes clinkLeft {
+      0%, 100% { transform: rotate(-10deg); }
+      45%, 55% { transform: rotate(2deg); }
+    }
+
+    @keyframes clinkRight {
+      0%, 100% { transform: rotate(10deg); }
+      45%, 55% { transform: rotate(-2deg); }
+    }
+
+    /* SCENE 7: Polaroid Stack */
+    .polaroid-stack {
+      position: relative;
+      width: 260px;
+      height: 310px;
+      margin: 28px auto 0;
+      cursor: pointer;
+    }
+
+    .polaroid {
+      position: absolute;
+      inset: 0;
+      background: #fdfbf7;
+      padding: 12px 12px 42px;
+      border-radius: 3px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #231238;
+      border-radius: 2px;
+    }
+
+    .polaroid-caption {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #3a2b20;
+    }
+
+    .polaroid[data-pos="0"] {
+      transform: rotate(-2deg) scale(1);
+      z-index: 3;
+      opacity: 1;
+    }
+
+    .polaroid[data-pos="1"] {
+      transform: rotate(5deg) translate(12px, 10px) scale(0.95);
+      z-index: 2;
+      opacity: 0.9;
+    }
+
+    .polaroid[data-pos="2"] {
+      transform: rotate(-6deg) translate(-10px, 18px) scale(0.9);
+      z-index: 1;
+      opacity: 0.75;
+    }
+
+    .hint-pill {
+      margin-top: 16px;
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.58);
+      letter-spacing: 0.04em;
+    }
+
+    /* Bottom Finale Warm Glow */
+    .finale-glow {
+      position: absolute;
+      bottom: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(255, 168, 92, 0.36) 0%, rgba(120, 50, 140, 0) 70%);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sky-bg"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <main class="stage">
+
+    <!-- SCENE 1: Happy New Year Greeting (00:04 - 00:06) -->
+    <section class="scene active" data-scene="0">
+      <div class="eyebrow fade-line d1">From Raj</div>
+      <h1 class="title fade-line d2">Happy<br />New Year,</h1>
+      <div class="gold-italic name-hero fade-line d3">Riya</div>
+      <p class="body-text fade-line d4">
+        I wanted to be the first to wish you this year, because my 2027 starts with you.
+      </p>
+      <button class="gold-btn fade-line d4" onclick="nextScene()">
+        <span>Open your lantern</span>
+        <span class="arrow">→</span>
+      </button>
+    </section>
+
+    <!-- SCENE 2: Floating Sky Lantern (00:08) -->
+    <section class="scene center-text" data-scene="1" onclick="nextScene()">
+      <div class="lantern-wrap">
+        <div class="lantern-glow"></div>
+        <svg width="160" height="210" viewBox="0 0 160 210" fill="none">
+          <defs>
+            <linearGradient id="lanternGrad" x1="80" y1="15" x2="80" y2="185" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f7b249" />
+              <stop offset="48%" stop-color="#ffe58f" />
+              <stop offset="100%" stop-color="#fff8d6" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="80" cy="24" rx="46" ry="12" fill="#e68a2e" />
+          <path d="M34 24 C30 85, 22 140, 26 175 C52 190, 108 190, 134 175 C138 140, 130 85, 126 24 Z" fill="url(#lanternGrad)" />
+          <ellipse cx="80" cy="175" rx="54" ry="15" fill="#fffbe6" />
+          <!-- Heart -->
+          <path d="M80 120 C80 120 52 100 52 78 C52 65 63 58 72 64 C76 67 79 71 80 74 C81 71 84 67 88 64 C97 58 108 65 108 78 C108 100 80 120 80 120 Z" fill="#e85d38" />
+          <!-- Little Sparkles -->
+          <path d="M118 112 L120 118 L126 120 L120 122 L118 128 L116 122 L110 120 L116 118 Z" fill="#f29238" />
+          <path d="M44 128 L45.5 132 L49.5 133.5 L45.5 135 L44 139 L42.5 135 L38.5 133.5 L42.5 132 Z" fill="#f29238" />
+        </svg>
+      </div>
+      <div class="hint-pill">Tap anywhere to read my note</div>
+    </section>
+
+    <!-- SCENE 3: A Note For You (00:10 - 00:12) -->
+    <section class="scene" data-scene="2">
+      <h2 class="title-sm fade-line d1" style="margin-bottom: 22px;">A note for you</h2>
+      <p class="body-text fade-line d2" style="margin-bottom: 16px;">
+        Riya, thank you for making 2026 so happy.
+      </p>
+      <p class="body-text fade-line d2" style="margin-bottom: 16px;">
+        Loving you is my favourite thing in the world.
+      </p>
+      <p class="body-text fade-line d3">
+        In 2027 I just want more of us: same love, and me right next to you.
+      </p>
+      <div class="signature fade-line d3">— Raj</div>
+      <p class="body-text fade-line d4" style="font-size: 0.9rem; margin-top: 18px;">
+        P.S. I sent three more wishes up with it, just for you.
+      </p>
+      <button class="gold-btn fade-line d4" onclick="nextScene()">
+        <span>Read my wishes</span>
+        <span class="arrow">→</span>
+      </button>
+    </section>
+
+    <!-- SCENE 4: Firework Rockets / Wishes (00:14 - 00:16) -->
+    <section class="scene center-text" data-scene="3">
+      <div class="wish-banner" id="wish-banner">Tap each rocket to launch a wish ✨</div>
+      <div class="rockets-stage">
+        <!-- Red Rocket -->
+        <div class="rocket rocket-left" onclick="launchRocket(this, 'Filled with peace and endless joy')">
+          <svg width="58" height="170" viewBox="0 0 58 170" fill="none">
+            <rect x="27" y="96" width="4" height="72" rx="2" fill="#d9b372" />
+            <polygon points="29,0 6,34 52,34" fill="#a81d38" />
+            <rect x="11" y="34" width="36" height="64" rx="2" fill="#c92e4e" />
+            <rect x="11" y="42" width="36" height="5" fill="#f0ca75" />
+            <rect x="11" y="88" width="36" height="5" fill="#f0ca75" />
+            <path d="M29 54 L32 63 L41 66 L32 69 L29 78 L26 69 L17 66 L26 63 Z" fill="#f7d88b" />
+          </svg>
+        </div>
+        <!-- Purple Rocket -->
+        <div class="rocket rocket-right" onclick="launchRocket(this, 'Success in all you do')">
+          <svg width="58" height="170" viewBox="0 0 58 170" fill="none">
+            <rect x="27" y="96" width="4" height="72" rx="2" fill="#d9b372" />
+            <polygon points="29,0 6,34 52,34" fill="#6f2dbd" />
+            <rect x="11" y="34" width="36" height="64" rx="2" fill="#4c1c75" />
+            <path d="M11 50 L47 36 M11 66 L47 52 M11 82 L47 68 M18 98 L47 84" stroke="#f0ca75" stroke-width="5" />
+          </svg>
+        </div>
+        <!-- Golden Bow -->
+        <svg class="ribbon-bow" width="76" height="36" viewBox="0 0 76 36" fill="none">
+          <path d="M38 18 C20 2, 4 10, 12 22 C18 30, 32 24, 38 18 Z" fill="#e6bc6a" />
+          <path d="M38 18 C56 2, 72 10, 64 22 C58 30, 44 24, 38 18 Z" fill="#e6bc6a" />
+          <circle cx="38" cy="18" r="5" fill="#f7dd9e" />
+        </svg>
+      </div>
+      <div class="hint-pill">Tap both rockets, then continue</div>
+    </section>
+
+    <!-- SCENE 5: What I Promise You in 2027 (00:18 - 00:22) -->
+    <section class="scene center-text top-align" data-scene="4">
+      <div class="title-sm">What I promise you</div>
+      <div class="gold-italic" style="font-size: 2.1rem; line-height: 1.05;">in 2027</div>
+
+      <div class="promise-card" onclick="nextPromise()">
+        <div style="color:#d49735; font-size:1.1rem;">♥</div>
+        <div class="promise-text" id="promise-text">Holding your hand, always</div>
+        <div class="promise-dots" id="promise-dots">
+          <span class="p-dot active"></span>
+          <span class="p-dot"></span>
+          <span class="p-dot"></span>
+        </div>
+      </div>
+
+      <div class="popper-wrap" onclick="popConfetti()" title="Tap to pop confetti">
+        <svg width="78" height="128" viewBox="0 0 78 128" fill="none">
+          <rect x="20" y="18" width="38" height="86" rx="4" transform="rotate(-8 39 61)" fill="#4c1c75" />
+          <path d="M18 36 L58 26 M20 54 L60 44 M22 72 L62 62 M24 90 L64 80" stroke="#f0ca75" stroke-width="5" />
+          <ellipse cx="34" cy="18" rx="20" ry="6" transform="rotate(-8 34 18)" fill="#f7dd9e" />
+          <path d="M44 104 Q40 116 48 124" stroke="#e2d1b3" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        </svg>
+      </div>
+      <div class="hint-pill">Tap the card for more promises or pop the confetti</div>
+    </section>
+
+    <!-- SCENE 6: First Toast of 2027 (00:26) -->
+    <section class="scene center-text" data-scene="5" onclick="nextScene()">
+      <div class="glasses-wrap">
+        <svg class="glass-left" width="84" height="220" viewBox="0 0 84 220" fill="none">
+          <path d="M16 14 L68 14 L58 106 C56 122, 48 128, 42 128 C36 128, 28 122, 26 106 Z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+          <path d="M20 40 L64 40 L57 104 C55 118, 47 124, 42 124 C37 124, 29 118, 27 104 Z" fill="url(#champGrad)" />
+          <rect x="40" y="128" width="4" height="72" fill="rgba(255,255,255,0.5)" />
+          <ellipse cx="42" cy="202" rx="24" ry="6" fill="rgba(255,255,255,0.42)" />
+          <defs>
+            <linearGradient id="champGrad" x1="42" y1="40" x2="42" y2="124" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffe794" />
+              <stop offset="100%" stop-color="#d49e46" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <svg class="glass-right" width="84" height="220" viewBox="0 0 84 220" fill="none">
+          <path d="M16 14 L68 14 L58 106 C56 122, 48 128, 42 128 C36 128, 28 122, 26 106 Z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+          <path d="M20 40 L64 40 L57 104 C55 118, 47 124, 42 124 C37 124, 29 118, 27 104 Z" fill="url(#champGrad)" />
+          <rect x="40" y="128" width="4" height="72" fill="rgba(255,255,255,0.5)" />
+          <ellipse cx="42" cy="202" rx="24" ry="6" fill="rgba(255,255,255,0.42)" />
+        </svg>
+      </div>
+      <div class="title-sm fade-line d1">My first toast of 2027</div>
+      <div class="gold-italic fade-line d2" style="font-size: 2.3rem;">is to you, Riya.</div>
+    </section>
+
+    <!-- SCENE 7: What I'm Manifesting / Polaroids (00:28 - 00:32) -->
+    <section class="scene center-text top-align" data-scene="6">
+      <div class="eyebrow">What I'm Manifesting</div>
+      <div class="title-sm">More of these, <span class="gold-italic" style="font-size: 2rem;">in 2027</span></div>
+
+      <div class="polaroid-stack" onclick="cyclePolaroid()">
+        <!-- Replace src URLs with your own photos -->
+        <div class="polaroid" data-pos="0">
+          <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80" alt="Memory 1" />
+          <div class="polaroid-caption">Every smile together</div>
+        </div>
+        <div class="polaroid" data-pos="1">
+          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="Memory 2" />
+          <div class="polaroid-caption">Our favorite evenings</div>
+        </div>
+        <div class="polaroid" data-pos="2">
+          <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80" alt="Memory 3" />
+          <div class="polaroid-caption">More memories ahead</div>
+        </div>
+      </div>
+      <div class="hint-pill">Tap photo to flip through memories</div>
+    </section>
+
+    <!-- SCENE 8: Grand Finale (00:34 - 00:42) -->
+    <section class="scene center-text" data-scene="7">
+      <div class="finale-glow"></div>
+      <div class="gold-italic fade-line d1" style="font-size: 1.95rem; line-height: 1.18; margin-bottom: 18px;">
+        Every wish,<br />every promise,<br />every dream,
+      </div>
+      <p class="body-text fade-line d2" style="margin-bottom: 24px;">
+        ...and they all lead back to you.
+      </p>
+      <div class="title fade-line d3" style="font-size: 2.35rem;">You are my 2027.</div>
+      <div class="gold-italic fade-line d3" style="font-size: 2.65rem; line-height: 1.1; margin-bottom: 22px;">
+        You are my love.
+      </div>
+      <p class="body-text fade-line d4" style="max-width: 280px;">
+        Walking into 2027 by your side is the best thing on my list.
+      </p>
+      <div class="signature fade-line d4" style="text-align: center; margin-top: 16px;">— Raj</div>
+      <button class="gold-btn fade-line d4" style="max-width: 220px;" onclick="goToScene(0)">
+        <span>Replay</span>
+        <span class="arrow">↺</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Minimal Bottom Navigation Bar -->
+  <nav class="nav-bar" aria-label="Slide navigation">
+    <button class="nav-btn" id="prev-btn" onclick="prevScene()">←</button>
+    <div class="nav-dots" id="nav-dots"></div>
+    <button class="nav-btn" id="next-btn" onclick="nextScene()">→</button>
+  </nav>
+
+  <script>
+    const scenes = Array.from(document.querySelectorAll('.scene'));
+    const navDots = document.getElementById('nav-dots');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    let current = 0;
+
+    // Build navigation dots
+    scenes.forEach((_, idx) => {
+      const dot = document.createElement('span');
+      dot.className = 'nav-dot' + (idx === 0 ? ' active' : '');
+      dot.onclick = () => goToScene(idx);
+      navDots.appendChild(dot);
+    });
+
+    function goToScene(index) {
+      if (index < 0 || index >= scenes.length) return;
+      scenes[current].classList.remove('active');
+      current = index;
+      scenes[current].classList.add('active');
+
+      Array.from(navDots.children).forEach((d, i) => {
+        d.classList.toggle('active', i === current);
+      });
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === scenes.length - 1;
+
+      // Trigger special visual bursts on key scenes
+      if (current === 4) popConfetti();
+      if (current === 5) spawnFirework(window.innerWidth * 0.5, window.innerHeight * 0.25);
+      if (current === 7) {
+        spawnFirework(window.innerWidth * 0.3, window.innerHeight * 0.22);
+        setTimeout(() => spawnFirework(window.innerWidth * 0.72, window.innerHeight * 0.26), 450);
+        popConfetti();
+      }
+    }
+
+    function nextScene() { goToScene(current + 1); }
+    function prevScene() { goToScene(current - 1); }
+
+    prevBtn.disabled = true;
+
+    // Rockets interaction
+    function launchRocket(el, message) {
+      if (el.classList.contains('launched')) return;
+      el.classList.add('launched');
+      document.getElementById('wish-banner').textContent = message;
+      setTimeout(() => {
+        spawnFirework(window.innerWidth * (el.classList.contains('rocket-left') ? 0.35 : 0.65), window.innerHeight * 0.22);
+      }, 650);
+    }
+
+    // Promises card interaction
+    const promises = [
+      'Holding your hand, always',
+      'Making you laugh every single day',
+      'Choosing you, in every universe'
+    ];
+    let promiseIdx = 0;
+
+    function nextPromise() {
+      promiseIdx = (promiseIdx + 1) % promises.length;
+      document.getElementById('promise-text').textContent = promises[promiseIdx];
+      Array.from(document.getElementById('promise-dots').children).forEach((d, i) => {
+        d.classList.toggle('active', i === promiseIdx);
+      });
+      popConfetti();
+    }
+
+    // Polaroid stack cycling
+    function cyclePolaroid() {
+      const cards = document.querySelectorAll('.polaroid');
+      cards.forEach(card => {
+        let pos = parseInt(card.getAttribute('data-pos'), 10);
+        pos = (pos + 2) % cards.length;
+        card.setAttribute('data-pos', pos);
+      });
+    }
+
+    // Canvas: Twinkling Stars + Fireworks + Confetti
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const stars = Array.from({ length: 85 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.8 + 0.6,
+      alpha: Math.random(),
+      speed: Math.random() * 0.015 + 0.005,
+      sparkle: Math.random() > 0.72
+    }));
+
+    const particles = [];
+
+    function spawnFirework(x, y) {
+      const colors = ['#f0ca75', '#fff3c4', '#ff94b8', '#c792ea', '#ffffff'];
+      for (let i = 0; i < 48; i++) {
+        const angle = (Math.PI * 2 * i) / 48 + Math.random() * 0.2;
+        const speed = Math.random() * 3.8 + 1.4;
+        particles.push({
+          type: 'spark',
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: Math.random() * 0.015 + 0.012,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: Math.random() * 2.5 + 1.2
+        });
+      }
+    }
+
+    function popConfetti() {
+      const colors = ['#f0ca75', '#ff9e7d', '#c792ea', '#fff6e5', '#f26b8a'];
+      const cx = W * 0.5;
+      const cy = H * 0.66;
+      for (let i = 0; i < 42; i++) {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.3;
+        const speed = Math.random() * 8 + 4;
+        particles.push({
+          type: 'confetti',
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.009,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          w: Math.random() * 8 + 4,
+          h: Math.random() * 5 + 3,
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.2
+        });
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Draw stars
+      for (const s of stars) {
+        s.alpha += s.speed;
+        const a = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.75;
+        ctx.fillStyle = `rgba(255, 240, 200, ${a})`;
+        if (s.sparkle && a > 0.75) {
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y - s.r * 3);
+          ctx.lineTo(s.x + s.r * 0.6, s.y - s.r * 0.6);
+          ctx.lineTo(s.x + s.r * 3, s.y);
+          ctx.lineTo(s.x + s.r * 0.6, s.y + s.r * 0.6);
+          ctx.lineTo(s.x, s.y + s.r * 3);
+          ctx.lineTo(s.x - s.r * 0.6, s.y + s.r * 0.6);
+          ctx.lineTo(s.x - s.r * 3, s.y);
+          ctx.lineTo(s.x - s.r * 0.6, s.y - s.r * 0.6);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Draw sparks & confetti
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= p.decay;
+
+        if (p.type === 'spark') {
+          p.vy += 0.04;
+          p.vx *= 0.985;
+          ctx.globalAlpha = Math.max(p.life, 0);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          p.vy += 0.16;
+          p.vx *= 0.99;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(p.life, 0);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+
+        ctx.globalAlpha = 1;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
